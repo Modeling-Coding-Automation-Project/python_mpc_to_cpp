@@ -20,6 +20,7 @@ import inspect
 
 from external_libraries.python_numpy_to_cpp.python_numpy.numpy_deploy import NumpyDeploy
 from external_libraries.MCAP_python_control.python_control.control_deploy import ControlDeploy
+from python_mpc.output_utils import move_generated_files
 from external_libraries.python_control_to_cpp.python_control.kalman_filter_deploy import KalmanFilterDeploy
 
 from mpc_utility.ltv_matrices_deploy import LTVMatricesDeploy
@@ -49,7 +50,7 @@ class LinearMPC_Deploy:
 
     @staticmethod
     def generate_LTI_MPC_NC_cpp_code(
-            lti_mpc_nc: LTI_MPC_NoConstraints, file_name=None):
+            lti_mpc_nc: LTI_MPC_NoConstraints, file_name=None, output_dir=None):
         """
         Generates C++ code for an LTI MPC without constraints.
         Args:
@@ -257,6 +258,7 @@ class LinearMPC_Deploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names
 
     @staticmethod
@@ -275,7 +277,7 @@ class LinearMPC_Deploy:
 
     @staticmethod
     def generate_LTI_MPC_cpp_code(
-            lti_mpc: LTI_MPC, file_name=None):
+            lti_mpc: LTI_MPC, file_name=None, output_dir=None):
         """
         Generates C++ code for an LTI MPC with constraints.
         Args:
@@ -645,11 +647,12 @@ class LinearMPC_Deploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names
 
     @staticmethod
     def generate_LTV_MPC_NC_cpp_code(
-            ltv_mpc_nc: LTV_MPC_NoConstraints, file_name=None):
+            ltv_mpc_nc: LTV_MPC_NoConstraints, file_name=None, output_dir=None):
         """
         Generates C++ header files for deploying a Linear Time-Varying Model
           Predictive Control (LTV-MPC) system
@@ -1011,11 +1014,12 @@ class LinearMPC_Deploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names
 
     @staticmethod
     def generate_LTV_MPC_cpp_code(ltv_mpc: LTV_MPC_NoConstraints,
-                                  file_name=None):
+                                  file_name=None, output_dir=None):
 
         parameters = ltv_mpc.parameters_struct
         number_of_delay = ltv_mpc.kalman_filter.Number_of_Delay
@@ -1489,4 +1493,5 @@ class LinearMPC_Deploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names

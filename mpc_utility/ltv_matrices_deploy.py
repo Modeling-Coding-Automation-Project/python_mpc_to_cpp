@@ -45,6 +45,7 @@ from mpc_utility.mpc_matrices_deploy import extract_class_methods
 from mpc_utility.mpc_matrices_deploy import MatrixUpdaterToCppVisitor
 from mpc_utility.mpc_matrices_deploy import StateSpaceUpdaterToCppVisitor
 from mpc_utility.mpc_matrices_deploy import PredictionMatricesPhiF_UpdaterToCppVisitor
+from mpc_utility.output_utils import save_cpp_code
 
 
 class LTVMatricesDeploy:
@@ -111,7 +112,8 @@ class LTVMatricesDeploy:
 
     @staticmethod
     def generate_mpc_state_space_updater_cpp_code(input_python_file_name: str,
-                                                  file_name_no_extension: str):
+                                                  file_name_no_extension: str,
+                                                  output_dir=None):
         """
         Generates C++ header code for MPC (Model Predictive Control) state-space updater classes
         based on the structure and methods of Python classes defined in the specified input file.
@@ -192,11 +194,13 @@ class LTVMatricesDeploy:
 
         code_text += f"#endif // {file_name_no_extension.upper()}_HPP_\n"
 
+        save_cpp_code(code_text, file_name_no_extension, output_dir)
         return code_text
 
     @staticmethod
     def generate_prediction_matrices_phi_f_updater_cpp_code(input_python_file_name: str,
-                                                            file_name_no_extension: str):
+                                                            file_name_no_extension: str,
+                                                            output_dir=None):
         """
         Generates C++ header code for a class that updates prediction matrices Phi and F, 
         based on a Python class method named 'update' found in the specified input file.
@@ -255,13 +259,15 @@ class LTVMatricesDeploy:
 
         code_text += f"#endif // {file_name_no_extension.upper()}_HPP_\n"
 
+        save_cpp_code(code_text, file_name_no_extension, output_dir)
         return code_text
 
     @staticmethod
     def generate_ltv_mpc_phi_f_updater_cpp_code(input_python_file_name: str,
                                                 file_name_no_extension: str,
                                                 embedded_integrator_updater_cpp_name: str,
-                                                prediction_matrices_phi_f_updater_cpp_name: str):
+                                                prediction_matrices_phi_f_updater_cpp_name: str,
+                                                output_dir=None):
         """
         Generates C++ header code for an LTV MPC Phi/F updater class
           based on provided Python class definitions.
@@ -339,4 +345,5 @@ class LTVMatricesDeploy:
 
         code_text += f"#endif // {file_name_no_extension.upper()}_HPP_\n"
 
+        save_cpp_code(code_text, file_name_no_extension, output_dir)
         return code_text

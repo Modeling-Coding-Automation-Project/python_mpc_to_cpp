@@ -37,6 +37,7 @@ import numpy as np
 
 from external_libraries.python_numpy_to_cpp.python_numpy.numpy_deploy import NumpyDeploy
 from external_libraries.MCAP_python_control.python_control.control_deploy import ControlDeploy
+from python_mpc.output_utils import move_generated_files
 from external_libraries.python_control_to_cpp.python_control.kalman_filter_deploy import KalmanFilterDeploy
 
 from python_mpc.common_mpc_deploy import convert_SparseAvailable_for_deploy
@@ -61,7 +62,7 @@ class InstantMPC_LTI_Deploy:
 
     @staticmethod
     def generate_InstantMPC_LTI_cpp_code(
-            impc: InstantMPC_LTI, file_name=None):
+            impc: InstantMPC_LTI, file_name=None, output_dir=None):
         """
         Generate the complete header set for one offline controller design.
 
@@ -495,4 +496,5 @@ class InstantMPC_LTI_Deploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names

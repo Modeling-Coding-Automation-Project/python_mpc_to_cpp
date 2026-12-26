@@ -21,6 +21,7 @@ import inspect
 
 from external_libraries.python_numpy_to_cpp.python_numpy.numpy_deploy import NumpyDeploy
 from external_libraries.MCAP_python_control.python_control.control_deploy import ControlDeploy
+from python_mpc.output_utils import move_generated_files
 from external_libraries.python_control_to_cpp.python_control.kalman_filter_deploy import KalmanFilterDeploy
 
 from mpc_utility.adaptive_matrices_deploy import AdaptiveMatricesDeploy
@@ -54,7 +55,7 @@ class AdaptiveMPC_Deploy:
     @staticmethod
     def generate_Adaptive_MPC_NC_cpp_code(
             ada_mpc_nc: AdaptiveMPC_NoConstraints,
-            file_name=None):
+            file_name=None, output_dir=None):
         """
         Generates C++ header files for deploying an Adaptive Model Predictive Control (MPC) system without constraints.
         This function automates the process of converting a configured Python AdaptiveMPC_NoConstraints object into a set of C++ header files.
@@ -417,12 +418,13 @@ class AdaptiveMPC_Deploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names
 
     @staticmethod
     def generate_Adaptive_MPC_cpp_code(
             ada_mpc: AdaptiveMPC,
-            file_name=None):
+            file_name=None, output_dir=None):
         """
         Generates C++ header files for deploying an Adaptive Model Predictive Controller (MPC) based on the provided
         AdaptiveMPC Python object. The function extracts all necessary matrices, parameters, and configuration from the
@@ -930,4 +932,5 @@ class AdaptiveMPC_Deploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names

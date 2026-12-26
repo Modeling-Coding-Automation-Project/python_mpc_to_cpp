@@ -28,6 +28,7 @@ import copy
 
 from external_libraries.python_numpy_to_cpp.python_numpy.numpy_deploy import NumpyDeploy
 from external_libraries.MCAP_python_control.python_control.control_deploy import ControlDeploy
+from python_mpc.output_utils import move_generated_files
 from external_libraries.python_control_to_cpp.python_control.kalman_filter_deploy import KalmanFilterDeploy
 from external_libraries.python_optimization_to_cpp.optimization_utility.sqp_matrix_utility_deploy import SQP_MatrixUtilityDeploy
 from external_libraries.python_optimization_to_cpp.optimization_utility.optimization_engine_matrix_utility_deploy import OptimizationEngine_MatrixUtilityDeploy
@@ -84,7 +85,7 @@ class NonlinearMPC_TwiceDifferentiableDeploy:
     @staticmethod
     def generate_Nonlinear_MPC_cpp_code(
             nonlinear_mpc: NonlinearMPC_TwiceDifferentiable,
-            file_name=None):
+            file_name=None, output_dir=None):
         """
         Generates C++ header files for deploying a nonlinear Model Predictive Controller (MPC)
         with an Extended Kalman Filter (EKF) and associated cost matrices.
@@ -272,6 +273,7 @@ class NonlinearMPC_TwiceDifferentiableDeploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names
 
 
@@ -326,7 +328,7 @@ class NonlinearMPC_OptimizationEngineDeploy:
     @staticmethod
     def generate_Nonlinear_MPC_cpp_code(
             nonlinear_mpc: NonlinearMPC_OptimizationEngine,
-            file_name=None):
+            file_name=None, output_dir=None):
         """
         Generates C++ header files for deploying a nonlinear Model Predictive Controller (MPC)
         using ALM/PM optimization engine with an Extended Kalman Filter (EKF)
@@ -528,4 +530,5 @@ class NonlinearMPC_OptimizationEngineDeploy:
 
         deployed_file_names.append(code_file_name_ext)
 
+        move_generated_files(output_dir, deployed_file_names)
         return deployed_file_names
