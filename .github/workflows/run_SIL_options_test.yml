@@ -60,3 +60,9 @@ jobs:
         /opt/venv_py_MCAP/bin/python3 ./test_sil/sqrt_2_2_model/sqrt_2_2_model_SIL.py
 
         '
+    # Extended precision exposes spurious GMRES directions in the EKF update.
+    - name: Check delayed adaptive MPC with x87 arithmetic
+      if: matrix.cxxflags == '' && runner.arch == 'X64'
+      env:
+        CXXFLAGS: -mfpmath=387
+      run: /opt/venv_py_MCAP/bin/python3 ./test_sil/adaptive_mpc_two_wheel_vehicle_constraints_delay/two_wheel_vehicle_model_constraints_delay_SIL.py
